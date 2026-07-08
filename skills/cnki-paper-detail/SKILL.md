@@ -1,34 +1,32 @@
 ---
 name: cnki-paper-detail
-description: Extract full paper details from a CNKI paper page including title, authors, affiliations, abstract, keywords, fund, classification. Use when the user needs detailed information about a specific paper.
-argument-hint: "[paper URL or blank if already on detail page]"
+description: Use when extracting detailed metadata from a CNKI paper page, including title, authors, affiliations, abstract, keywords, fund, and classification.
 ---
-
 # CNKI Paper Detail Extraction
 
 Extract complete metadata from a CNKI paper detail page.
 
 ## Arguments
 
-`$ARGUMENTS` is optionally a CNKI paper detail URL (containing `kcms2/article/abstract`). If not provided, assumes the current page is already a paper detail page.
+The user's request may include a CNKI paper detail URL (containing `kcms2/article/abstract`). If not provided, assumes the current page is already a paper detail page.
 
 ## Steps
 
 ### 1. Navigate to the paper page (if URL provided)
 
-If `$ARGUMENTS` contains a URL:
-- Use `mcp__chrome-devtools__navigate_page` with the URL.
-- Use `mcp__chrome-devtools__wait_for` with text `["摘要"]` and timeout 15000.
+If the user's request contains a URL:
+- Use `mcp__chrome_devtools__navigate_page` with the URL.
+- Use `mcp__chrome_devtools__wait_for` with text `["摘要"]` and timeout 15000.
 
 ### 2. Check for captcha
 
-Use `mcp__chrome-devtools__take_snapshot`. If "拖动下方拼图完成验证" found, notify user:
+Use `mcp__chrome_devtools__take_snapshot`. If "拖动下方拼图完成验证" found, notify user:
 
 > CNKI 正在显示滑块验证码。请在 Chrome 浏览器中手动完成拼图验证，完成后告诉我继续。
 
 ### 3. Extract paper metadata via JavaScript
 
-Use `mcp__chrome-devtools__evaluate_script` with this function:
+Use `mcp__chrome_devtools__evaluate_script` with this function:
 
 ```javascript
 () => {
@@ -156,7 +154,7 @@ Use `mcp__chrome-devtools__evaluate_script` with this function:
 
 ### 5. Fallback: snapshot-based parsing
 
-If JS extraction fails, use `mcp__chrome-devtools__take_snapshot` and parse the accessibility tree:
+If JS extraction fails, use `mcp__chrome_devtools__take_snapshot` and parse the accessibility tree:
 - **Title**: `heading` level 1 element
 - **Authors**: `link` elements whose URLs contain `kcms2/author/detail`
 - **Affiliations**: `link` elements whose URLs contain `kcms2/organ/detail`

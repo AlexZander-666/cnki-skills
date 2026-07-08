@@ -1,5 +1,6 @@
-# Claude Code local config
+# Local assistant runtime config
 .claude/
+.codex/
 
 # Test artifacts
 captcha_check.png
@@ -9,4 +10,8 @@ captcha_check.png
 Thumbs.db
 *.swp
 *~
+
+# Python cache
+__pycache__/
+*.py[cod]
 

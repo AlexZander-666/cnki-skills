@@ -1,0 +1,4 @@
+interface:
+  display_name: "CNKI Parse Results"
+  short_description: "Parse the current CNKI results page."
+  default_prompt: "Use $cnki-parse-results to extract structured papers from the current CNKI results page."

@@ -1,16 +1,14 @@
 ---
 name: cnki-navigate-pages
-description: Navigate CNKI search result pages (next/previous/specific page) or change sort order. Use when user wants to see more results or change sorting.
-argument-hint: "[next|previous|page N|sort by date|citations|downloads]"
+description: Use when navigating CNKI search result pages, moving to next or previous results, jumping to a page number, or changing sort order.
 ---
-
 # CNKI Results Pagination and Sorting
 
 All operations use a single async `evaluate_script` — no snapshot or wait_for needed.
 
 ## Arguments
 
-`$ARGUMENTS` should be one of:
+The user's request should be one of:
 - `next` / `previous` / `page N` — pagination
 - `sort by date` / `sort by citations` / `sort by downloads` / `sort by relevance` / `sort by comprehensive` — sorting
 

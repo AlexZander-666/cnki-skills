@@ -1,0 +1,4 @@
+interface:
+  display_name: "CNKI Advanced Search"
+  short_description: "Search CNKI with field filters."
+  default_prompt: "Use $cnki-advanced-search to find CSSCI papers about artificial intelligence from 2020 to 2025."

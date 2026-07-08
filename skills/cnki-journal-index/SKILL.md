@@ -1,16 +1,14 @@
 ---
 name: cnki-journal-index
-description: Query journal indexing/inclusion status on CNKI - check which databases include a journal (北大核心, CSSCI, CSCD, SCI, EI, etc.), get impact factors and evaluation data. Use when user asks about a journal's level, indexing, or ranking.
-argument-hint: "[journal name or journal detail URL]"
+description: Use when checking a CNKI journal's level, indexing databases, inclusion status, impact factors, ranking, 北大核心, CSSCI, CSCD, SCI, or EI status.
 ---
-
 # CNKI Journal Indexing Query (收录查询)
 
 Check which databases index a journal and extract evaluation metrics from its CNKI detail page.
 
 ## Arguments
 
-`$ARGUMENTS` is either:
+The user's request is either:
 - A journal name (will search first, then navigate to detail)
 - A CNKI journal detail URL (containing `navi.cnki.net/knavi/detail`)
 
@@ -19,14 +17,14 @@ Check which databases index a journal and extract evaluation metrics from its CN
 ### 1. Navigate to the journal detail page
 
 **If URL provided:** Navigate directly.
-- Use `mcp__chrome-devtools__navigate_page` with the URL.
-- Use `mcp__chrome-devtools__wait_for` with text `["该刊被以下数据库收录"]` and timeout 15000.
+- Use `mcp__chrome_devtools__navigate_page` with the URL.
+- Use `mcp__chrome_devtools__wait_for` with text `["该刊被以下数据库收录"]` and timeout 15000.
 
 **If journal name provided:** Search first.
 - Navigate to `https://navi.cnki.net/knavi`
 - Search for the journal (same as cnki-journal-search steps 2-4)
 - Click the first matching journal title link
-- Use `mcp__chrome-devtools__list_pages` to find and select the new detail tab
+- Use `mcp__chrome_devtools__list_pages` to find and select the new detail tab
 - Wait for the detail page to load
 
 ### 2. Check for captcha
@@ -35,7 +33,7 @@ Take snapshot. If "拖动下方拼图完成验证" found, notify user.
 
 ### 3. Extract journal info via JavaScript
 
-Use `mcp__chrome-devtools__evaluate_script` with this function:
+Use `mcp__chrome_devtools__evaluate_script` with this function:
 
 ```javascript
 () => {

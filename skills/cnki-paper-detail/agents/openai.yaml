@@ -1,0 +1,4 @@
+interface:
+  display_name: "CNKI Paper Detail"
+  short_description: "Extract metadata from CNKI papers."
+  default_prompt: "Use $cnki-paper-detail to extract the abstract, authors, keywords, and source for this CNKI paper."

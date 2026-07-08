@@ -1,22 +1,20 @@
 ---
 name: cnki-search
-description: Search CNKI (中国知网) for papers by keyword. Use when the user wants to find academic papers on a topic.
-argument-hint: "[search keywords]"
+description: Use when searching CNKI for academic papers by keywords, research topic, paper title terms, or Chinese and English literature queries.
 ---
-
 # CNKI Basic Search
 
 Search CNKI for papers using keyword(s). Returns result count and structured result list (titles, URLs, authors, journal, date) in a single call.
 
 ## Arguments
 
-$ARGUMENTS contains the search keyword(s) in Chinese or English.
+The user's request contains the search keyword(s) in Chinese or English.
 
 ## Steps
 
 ### 1. Navigate
 
-Use `mcp__chrome-devtools__navigate_page` → `https://kns.cnki.net/kns8s/search`
+Use `mcp__chrome_devtools__navigate_page` → `https://kns.cnki.net/kns8s/search`
 
 ### 2. Search + extract results (single evaluate_script, NO wait_for)
 
@@ -91,7 +89,7 @@ async () => {
 Present results as a numbered list:
 
 ```
-Searched CNKI for "$ARGUMENTS": found {total} results (page {page}).
+Searched CNKI for "{query}": found {total} results (page {page}).
 
 1. {title}
    Authors: {authors} | Journal: {journal} | Date: {date}

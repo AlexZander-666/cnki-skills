@@ -1,9 +1,7 @@
 ---
 name: cnki-download
-description: Download a paper PDF/CAJ from CNKI. Requires user to be logged in. Use when user wants to download a specific paper.
-argument-hint: "[paper URL or blank if already on detail page]"
+description: Use when downloading a CNKI paper PDF or CAJ file from a paper detail page and the user has handled CNKI login manually.
 ---
-
 # CNKI Paper Download (文献下载)
 
 ## Prerequisites
@@ -12,7 +10,7 @@ User **must be logged in** to CNKI with download permissions.
 
 ## Arguments
 
-`$ARGUMENTS` is optionally a paper detail URL. If blank, uses current page.
+The user's request may include a paper detail URL. If blank, uses current page.
 
 ## Steps
 

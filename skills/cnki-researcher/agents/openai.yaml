@@ -1,0 +1,4 @@
+interface:
+  display_name: "CNKI Researcher"
+  short_description: "Coordinate multi-step CNKI research."
+  default_prompt: "Use $cnki-researcher to search CNKI, check journal levels, and export selected papers to Zotero."

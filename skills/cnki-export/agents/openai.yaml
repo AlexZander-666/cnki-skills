@@ -1,0 +1,4 @@
+interface:
+  display_name: "CNKI Export"
+  short_description: "Export CNKI citations to Zotero."
+  default_prompt: "Use $cnki-export to export the current CNKI paper to Zotero and produce a GB/T 7714 citation."

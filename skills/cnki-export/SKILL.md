@@ -1,9 +1,7 @@
 ---
 name: cnki-export
-description: Export paper from CNKI and push to Zotero, or save as RIS file. Use when user wants to save a paper to Zotero or export citation data.
-argument-hint: "[zotero|ris|gb] [paper URL or blank if on detail page]"
+description: Use when exporting CNKI citation data, creating RIS or GB/T 7714 references, or pushing CNKI paper metadata to Zotero.
 ---
-
 # CNKI Export & Zotero Integration
 
 Export paper citation data from CNKI and push directly to Zotero, or save as RIS file.
@@ -21,8 +19,8 @@ Choose the right mode based on context:
 
 | Context | Mode | Tool calls |
 |---------|------|-----------|
-| On a paper detail page | Single export (Step 1A) | 1 evaluate + 1 bash = **2** |
-| On a search results page, save all/selected | **Batch export (Step 1B)** | 1 evaluate + 1 bash = **2** |
+| On a paper detail page | Single export (Step 1A) | 1 evaluate + 1 shell command = **2** |
+| On a search results page, save all/selected | **Batch export (Step 1B)** | 1 evaluate + 1 shell command = **2** |
 | Need to search then save | Use cnki-search first, then batch export | **4 total** |
 
 **Always prefer batch export (1B) when multiple papers need saving.** It avoids navigating to each detail page (saves ~3 calls per paper).
@@ -31,7 +29,7 @@ Choose the right mode based on context:
 
 ### 1A. Single export: from paper detail page
 
-Use `mcp__chrome-devtools__evaluate_script`:
+Use `mcp__chrome_devtools__evaluate_script`:
 
 ```javascript
 async () => {
@@ -70,7 +68,7 @@ On any CNKI search results page, extract checkbox values and call the export API
 
 Key discovery: `input.cbItem` checkbox `value` === detail page `#export-id` (same encrypted ID).
 
-Use `mcp__chrome-devtools__evaluate_script`:
+Use `mcp__chrome_devtools__evaluate_script`:
 
 ```javascript
 async () => {
@@ -124,10 +122,12 @@ for (let i = 0; i < checkboxes.length; i++) {
 
 ### 2. Push to Zotero
 
-Save the export data (single object or JSON array) to a temp file, then run the Python script:
+Save the export data (single object or JSON array) to a temp file, then run the bundled Python script from this installed skill directory.
 
-```bash
-python "e:/cnki/.claude/skills/cnki-export/scripts/push_to_zotero.py" /tmp/papers.json
+PowerShell example:
+
+```powershell
+python "$env:USERPROFILE\.codex\skills\cnki-export\scripts\push_to_zotero.py" .\papers.json
 ```
 
 The Python script handles both single paper `{}` and batch `[{}, {}, ...]` JSON input.
@@ -188,8 +188,9 @@ X-Zotero-Connector-API-Version: 3
 **Collection:** Saves to Zotero's currently selected collection.
 
 Query collections:
-```bash
-python "e:/cnki/.claude/skills/cnki-export/scripts/push_to_zotero.py" --list
+
+```powershell
+python "$env:USERPROFILE\.codex\skills\cnki-export\scripts\push_to_zotero.py" --list
 ```
 
 ## Important Notes

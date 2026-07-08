@@ -1,0 +1,4 @@
+interface:
+  display_name: "CNKI Journal TOC"
+  short_description: "Browse CNKI journal issue contents."
+  default_prompt: "Use $cnki-journal-toc to browse the 2025 issue 1 table of contents for 计算机学报."

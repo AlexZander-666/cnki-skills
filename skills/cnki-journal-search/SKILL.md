@@ -1,24 +1,22 @@
 ---
 name: cnki-journal-search
-description: Search for journals/publications on CNKI by name, ISSN, CN, or sponsor. Use when the user wants to find a specific journal or browse publications.
-argument-hint: "[journal name or ISSN or CN number]"
+description: Use when finding CNKI journals or publications by journal name, ISSN, CN number, sponsor, or publication title.
 ---
-
 # CNKI Journal Search (期刊检索)
 
 ## Arguments
 
-`$ARGUMENTS` is a journal name, ISSN, CN number, or sponsor name.
+The user's request is a journal name, ISSN, CN number, or sponsor name.
 
 ## Steps
 
 ### 1. Navigate
 
-Use `mcp__chrome-devtools__navigate_page` → `https://navi.cnki.net/knavi`
+Use `mcp__chrome_devtools__navigate_page` → `https://navi.cnki.net/knavi`
 
 ### 2. Search + extract results (single evaluate_script, NO wait_for)
 
-Use `mcp__chrome-devtools__evaluate_script`. Replace `QUERY_HERE` with actual search term:
+Use `mcp__chrome_devtools__evaluate_script`. Replace `QUERY_HERE` with actual search term:
 
 ```javascript
 async () => {

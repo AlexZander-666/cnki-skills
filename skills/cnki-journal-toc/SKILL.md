@@ -1,16 +1,14 @@
 ---
 name: cnki-journal-toc
-description: Browse journal issues, view table of contents, and download original TOC PDF from CNKI. Use when user wants to see papers in a specific journal issue or download the original cover/TOC pages.
-argument-hint: "[journal name] [year] [issue] [download]"
+description: Use when browsing a CNKI journal issue table of contents, finding papers in a specific year or issue, or opening original cover and TOC pages.
 ---
-
 # CNKI Journal Table of Contents (期刊目录浏览 + 原版目录下载)
 
 Browse journal issues, extract the paper list, and optionally open/download the original TOC PDF (封面+目录扫描版).
 
 ## Arguments
 
-`$ARGUMENTS` describes what to browse:
+The user's request describes what to browse:
 - `{journal name}` — which journal
 - `{year}` (optional) — which year, defaults to latest
 - `{issue}` (optional) — which issue number
@@ -27,7 +25,7 @@ Examples:
 
 If not already on a journal detail page (`navi.cnki.net/knavi/detail`):
 - Use `cnki-journal-search` to find the journal
-- Use `mcp__chrome-devtools__list_pages` + `mcp__chrome-devtools__select_page` to switch to the journal detail tab (opens in new tab)
+- Use `mcp__chrome_devtools__list_pages` + `mcp__chrome_devtools__select_page` to switch to the journal detail tab (opens in new tab)
 
 ### 2. Select issue + extract papers (single async evaluate_script)
 
@@ -115,9 +113,9 @@ If user requested download, or asks for "原版目录":
 
 1. Find the `link` with text "原版目录浏览" in the snapshot (class `btn-preview`)
 2. Click it — this opens a new tab with the reader page (`kns.cnki.net/reader/report`)
-3. Use `mcp__chrome-devtools__list_pages` to find the new reader tab
-4. Use `mcp__chrome-devtools__select_page` to switch to it
-5. Use `mcp__chrome-devtools__wait_for` with text `["下载"]`
+3. Use `mcp__chrome_devtools__list_pages` to find the new reader tab
+4. Use `mcp__chrome_devtools__select_page` to switch to it
+5. Use `mcp__chrome_devtools__wait_for` with text `["下载"]`
 6. Take snapshot — find the `link` with text "下载" (the download button in the reader toolbar)
 7. Click the download link — triggers PDF download via Chrome
 

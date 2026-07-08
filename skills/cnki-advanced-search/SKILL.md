@@ -1,16 +1,14 @@
 ---
 name: cnki-advanced-search
-description: Perform advanced search on CNKI with field filters like author, title, journal, date range, source category (SCI/EI/CSSCI/北大核心). Use when user needs precise filtered search beyond simple keywords.
-argument-hint: "[describe search criteria in natural language]"
+description: Use when searching CNKI with precise filters such as author, title, journal, year range, SCI, EI, CSSCI, CSCD, or 北大核心 source category.
 ---
-
 # CNKI Advanced Search (高级检索)
 
 Perform a filtered search on CNKI using the **old-style** advanced search interface (only interface with source category checkboxes).
 
 ## Arguments
 
-`$ARGUMENTS` describes the search criteria in natural language. Parse it to identify:
+The user's request describes the search criteria in natural language. Parse it to identify:
 - **Subject keywords** (主题) — default field
 - **Title keywords** (篇名)
 - **Keywords** (关键词)
@@ -23,7 +21,7 @@ Perform a filtered search on CNKI using the **old-style** advanced search interf
 
 ### 1. Navigate
 
-Use `mcp__chrome-devtools__navigate_page` → `https://kns.cnki.net/kns/AdvSearch?classid=7NS01R8M`
+Use `mcp__chrome_devtools__navigate_page` → `https://kns.cnki.net/kns/AdvSearch?classid=7NS01R8M`
 
 ### 2. Search + get results (single async evaluate_script)
 
